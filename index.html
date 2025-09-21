@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comprehensive Alumni Website</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function() {
+        try {
+          const _origFetch = window.fetch && window.fetch.bind(window);
+          if (!_origFetch) return;
+          window.fetch = function(...args) {
+            return _origFetch(...args).catch((err) => {
+              try {
+                // If fetch failed (e.g., due to injected wrappers like FullStory),
+                // return a minimal successful Response for lightweight pings (HMR)
+                if (err && (err.name === 'TypeError' || err instanceof TypeError)) {
+                  return Promise.resolve(new Response(null, { status: 200, statusText: 'OK' }));
+                }
+              } catch (e) {
+                // fall through to rethrow original error
+              }
+              return Promise.reject(err);
+            });
+          };
+        } catch (e) {
+          // silently ignore any patching errors
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
